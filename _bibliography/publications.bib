@@ -13,7 +13,7 @@
   abstract={Probabilistic models (PMs) have become an alternative to complement or replace deep learning in applications where transparency and trustworthiness are crucial. As PMs compute explicit high-resolution probabilities, ensuring numerical stability legitimates the need for logarithmic (log) computing. As exact log computation on hardware is typically costly, existing hardware accelerators stick to high-resolution linear computation with, e.g., floating point (FP). From the perspective of efficient execution on edge devices, using such generic linear hardware for log operations is prone to underflow and ill-suited for operations such as log addition. Hence, the log-domain computing of PMs requires new hardware solutions, combining numerical stability and energy-efficient execution. Inspired by the Log-Sum-Exp (LSE) function used in existing PM software tools transferring data between log and linear domains to compute log additions, this work proposes an LSE Processing Element (LSE-PE). LSE-PE allows for efficient log computation, through an innovative double approximation for log addition, while ensuring numerical stability with an error compensation method using a compact error correction Look-Up Table (CLUT). Hardware synthesis results using a 16nm technology show that the proposed 24-bit LSE-PE hardware consumes 46% area and 32% power of 32-bit floating point, using only 16 LUT entries with 10 bits in each entry. Moreover, our experiments on various PM benchmarks show that LSE-PE prevents underflow even for large models, which exist in all other 32-bit number systems, with less than 0.2% accuracy loss. We also demonstrate an outlier detection task for uncertainty estimation of image classification models using the LSE-PE, for a fraction of the main model’s computing cost (0.06 to 20% of representative DNN architectures for MNIST).},
   pdf={https://ieeexplore.ieee.org/abstract/document/11185227},
   type = {IEEE TCAS I},
-  keywords={probabilistic circuits, hardware acceleration}
+  keywords={probabilistic circuits, hardware-efficient inference, edge AI}
 }
 
 @inproceedings{sladek2025bitvi,
@@ -29,7 +29,7 @@
     pdf = {https://raw.githubusercontent.com/mlresearch/v286/main/assets/sladek25a/sladek25a.pdf},
     code = {https://github.com/AaltoML/bitvi},
     abstract = {The machine learning community has recently put effort into quantized or low-precision arithmetics to scale large models. This paper proposes performing probabilistic inference in the quantized, discrete parameter space created by these representations, effectively enabling us to learn a continuous distribution using discrete parameters. We consider both 2D densities and quantized neural networks, where we introduce a tractable learning approach using probabilistic circuits. This method offers a scalable solution to manage complex distributions and provides clear insights into model behavior. We validate our approach with various models, demonstrating inference efficiency without sacrificing accuracy. This work advances scalable, interpretable machine learning by utilizing discrete approximations for probabilistic computations.},
-    keywords = {probabilistic circuits, quantization, bitblasting, approximate Bayesian inference},
+    keywords = {probabilistic circuits, approximate inference, quantization},
     venue = {41st Conference on Uncertainty in Artificial Intelligence},
     type = {UAI},
     selected = {true}
@@ -66,7 +66,7 @@
     pdf = {http://proceedings.mlr.press/v115/peharz20a/peharz20a.pdf},
     code = {https://github.com/cambridge-mlg/RAT-SPN},
     abstract = {Sum-product networks (SPNs) are expressive probabilistic models with a rich set of exact and efficient inference routines. However, in order to guarantee exact inference, they require specific structural constraints, which complicate learning SPNs from data. Thereby, most SPN structure learners proposed so far are tedious to tune, do not scale easily, and are not easily integrated with deep learning frameworks. In this paper, we follow a simple “deep learning” approach, by generating unspecialized random structures, scalable to millions of parameters, and subsequently applying GPU-based optimization. Somewhat surprisingly, our models often perform on par with state-of-the-art SPN structure learners and deep neural networks on a diverse range of generative and discriminative scenarios. At the same time, our models yield well-calibrated uncertainties, and stand out among most deep generative and discriminative models in being robust to missing features and being able to detect anomalies.},
-    keywords = {probabilistic circuits, sum-product networks, probabilistic deep learning, deep generative models},
+    keywords = {probabilistic circuits, probabilistic deep learning, deep generative models},
     venue = {35th Conference on Uncertainty in Artificial Intelligence},
     type = {UAI}
 }
@@ -85,7 +85,7 @@
   pdf = {https://proceedings.mlr.press/v161/yu21a/yu21a.pdf},
   code = {https://github.com/ml-research/MOMoGP},
   abstract = {Inspired by recent advances in the field of expert-based approximations of Gaussian processes (GPs), we present an expert-based approach to large-scale multi-output regression using single-output GP experts. Employing a deeply structured mixture of single-output GPs encoded via a probabilistic circuit allows us to capture correlations between multiple output dimensions accurately. By recursively partitioning the covariate space and the output space, posterior inference in our model reduces to inference on single-output GP experts, which only need to be conditioned on a small subset of the observations. We show that inference can be performed exactly and efficiently in our model, that it can capture correlations between output dimensions and, hence, often outperforms approaches that do not incorporate inter-output correlations, as demonstrated on several data sets in terms of the negative log predictive density.},
-  keywords = {probabilistic circuits, multi-output regression, Gaussian processes},
+  keywords = {probabilistic circuits, Gaussian processes, stochastic processes},
   venue = {37th Conference on Uncertainty in Artificial Intelligence},
   type = {UAI}
 }
@@ -103,7 +103,7 @@
     pdf = {https://arxiv.org/abs/1710.03444},
     code = {https://github.com/trappmartin/SSLSPN_UAI2017},
     abstract = {In several domains obtaining class annotations is expensive while at the same time unlabelled data are abundant. While most semi-supervised approaches enforce restrictive assumptions on the data distribution, recent work has managed to learn semi-supervised models in a non-restrictive regime. However, so far such approaches have only been proposed for linear models. In this work, we introduce semi-supervised parameter learning for Sum-Product Networks (SPNs). SPNs are deep probabilistic models admitting inference in linear time in number of network edges. Our approach has several advantages, as it (1) allows generative and discriminative semi-supervised learning, (2) guarantees that adding unlabelled data can increase, but not degrade, the performance (safe), and (3) is computationally efficient and does not enforce restrictive assumptions on the data distribution. We show on a variety of data sets that safe semi-supervised learning with SPNs is competitive compared to state-of-the-art and can lead to a better generative and discriminative objective value than a purely supervised approach.},
-    keywords = {probabilistic circuits, sum-product networks, semi-supervised learning},
+    keywords = {probabilistic circuits, semi-supervised learning, parameter learning},
     venue = {33rd Conference on Uncertainty in Artificial Intelligence},
     type = {UAI}
 }
@@ -125,7 +125,7 @@
     pdf = {http://proceedings.mlr.press/v119/peharz20a/peharz20a.pdf},
     code = {https://github.com/cambridge-mlg/EinsumNetworks},
     abstract = {Probabilistic circuits (PCs) are a promising avenue for probabilistic modeling, as they permit a wide range of exact and efficient inference routines. Recent “deep-learning-style” implementations of PCs strive for a better scalability, but are still difficult to train on real-world data, due to their sparsely connected computational graphs. In this paper, we propose Einsum Networks (EiNets), a novel implementation design for PCs, improving prior art in several regards. At their core, EiNets combine a large number of arithmetic operations in a single monolithic einsum-operation, leading to speedups and memory savings of up to two orders of magnitude, in comparison to previous implementations. As an algorithmic contribution, we show that the implementation of Expectation-Maximization (EM) can be simplified for PCs, by leveraging automatic differentiation. Furthermore, we demonstrate that EiNets scale well to datasets which were previously out of reach, such as SVHN and CelebA, and that they can be used as faithful generative image models.},
-    keywords = {probabilistic circuits, scalable probabilistic inference, probabilistic deep learning},
+    keywords = {probabilistic circuits, deep generative models, probabilistic deep learning},
     venue = {37th International Conference on Machine Learning},
     type = {ICML}
 }
@@ -138,7 +138,7 @@
     series = {Proceedings of Machine Learning Research},
     publisher = {PMLR},
     abstract = {LLMs excel at predictive tasks and complex reasoning tasks, but many high-value deployments rely on decisions under uncertainty, for example, which tool to call, which expert to consult, or how many resources to invest. While the usefulness and feasibility of Bayesian approaches remain unclear for LLM inference, this position paper argues that the control layer of an agentic AI system (that orchestrates LLMs and tools) is a clear case where Bayesian principles should shine. Bayesian decision theory provides a framework for agentic systems that can help to maintain beliefs over task-relevant latent quantities, to update these beliefs from observed agentic and human-AI interactions, and to choose actions. Making LLMs themselves explicitly Bayesian belief-updating engines remains computationally intensive and conceptually nontrivial as a general modeling target. In contrast, this paper argues that coherent decision-making requires Bayesian principles at the \theo{orchestration} level of the agentic system, not necessarily the LLM agent parameters. This paper articulates practical properties for Bayesian control that fit modern agentic AI systems and human-AI collaboration, and provides concrete examples and design patterns to illustrate how calibrated beliefs and utility-aware policies can improve agentic AI orchestration.},
-    keywords = {Bayesian deep learning, agentic AI},
+    keywords = {Bayesian deep learning, agentic AI, Bayesian decision theory},
     venue = {43rd International Conference on Machine Learning},
     type = {ICML}
 }
@@ -160,7 +160,7 @@
   pdf = 	 {http://proceedings.mlr.press/v108/trapp20a/trapp20a.pdf},
   code = {https://github.com/trappmartin/DeepStructuredMixtures},
   abstract = {Gaussian Processes (GPs) are powerful non-parametric Bayesian regression models that allow exact posterior inference, but exhibit high computational and memory costs. In order to improve scalability of GPs, approximate posterior inference is frequently employed, where a prominent class of approximation techniques is based on local GP experts. However, local-expert techniques proposed so far are either not well-principled, come with limited approximation guarantees, or lead to intractable models. In this paper, we introduce deep structured mixtures of GP experts, a stochastic process model which i) allows exact posterior inference, ii) has attractive computational and memory costs, and iii) when used as GP approximation, captures predictive uncertainties consistently better than previous expert-based approximations. In a variety of experiments, we show that deep structured mixtures have a low approximation error and often perform competitive or outperform prior work.},
-  keywords = {probabilistic circuits, Gaussian processes, scalable probabilistic inference},
+  keywords = {probabilistic circuits, Gaussian processes, stochastic processes},
   venue = {23rd International Conference on Artificial Intelligence and Statistics},
   type = {AISTATS}
 }
@@ -181,7 +181,7 @@
  abstract = {Sum-product networks (SPNs) are flexible density estimators and have received significant attention due to their attractive inference properties. While parameter learning in SPNs is well developed, structure learning leaves something to be desired: Even though there is a plethora of SPN structure learners, most of them are somewhat ad-hoc and based on intuition rather than a clear learning principle. In this paper, we introduce a well-principled Bayesian framework for SPN structure learning. First, we decompose the problem into i) laying out a computational graph, and ii) learning the so-called scope function over the graph. The first is rather unproblematic and akin to neural network architecture validation. The second represents the effective structure of the SPN and needs to respect the usual structural constraints in SPN, i.e. completeness and decomposability. While representing and learning the scope function is somewhat involved in general, in this paper, we propose a natural parametrisation for an important and widely used special case of SPNs. These structural parameters are incorporated into a Bayesian model, such that simultaneous structure and parameter learning is cast into monolithic Bayesian posterior inference. In various experiments, our Bayesian SPNs often improve test likelihoods over greedy SPN learners. Further, since the Bayesian framework protects against overfitting, we can evaluate hyper-parameters directly on the Bayesian model score, waiving the need for a separate validation set, which is especially beneficial in low data regimes. Bayesian SPNs can be applied to heterogeneous domains and can easily be extended to nonparametric formulations. Moreover, our Bayesian approach is the first, which consistently and robustly learns SPN structures under missing data.},
  volume = {32},
  year = {2019},
- keywords = {probabilistic circuits, sum-product networks, Bayesian learning},
+ keywords = {probabilistic circuits, Bayesian deep learning, probabilistic deep learning},
  venue = {32nd Conference on Neural Information Processing Systems},
  type = {NeurIPS}
 }
@@ -198,7 +198,7 @@
  abstract = {Neural network models are known to reinforce hidden data biases, making them unreliable and difficult to interpret. We seek to build models that `know what they do not know' by introducing inductive biases in the function space. We show that periodic activation functions in Bayesian neural networks establish a connection between the prior on the network weights and translation-invariant, stationary Gaussian process priors. Furthermore, we show that this link goes beyond sinusoidal (Fourier) activations by also covering triangular wave and periodic ReLU activation functions. In a series of experiments, we show that periodic activation functions obtain comparable performance for in-domain data and capture sensitivity to perturbed inputs in deep neural networks for out-of-domain detection.},
  volume = {34},
  year = {2021},
- keywords = {Bayesian deep learning, activation functions, function space, Gaussian processes},
+ keywords = {Bayesian deep learning, Gaussian processes, activation functions},
  venue = {34th Conference on Neural Information Processing Systems},
  type = {NeurIPS}
 }
@@ -215,7 +215,7 @@
  abstract = {In many real-world scenarios it is crucial to be able to reliably and efficiently reason under uncertainty while capturing complex relationships in data. Probabilistic circuits (PCs), a prominent family of tractable probabilistic models, offer a remedy to this challenge by composing simple, tractable distributions into a high-dimensional probability distribution. However, learning PCs on heterogeneous data is challenging and densities of some parametric distributions are not available in closed form, limiting their potential use. We introduce characteristic circuits (CCs), a family of tractable probabilistic models providing a unified formalization of distributions over heterogeneous data in the spectral domain. The one-to-one relationship between characteristic functions and probability measures enables us to learn high-dimensional distributions on heterogeneous data domains and facilitates efficient probabilistic inference even when no closed-form density function is available. We show that the structure and parameters of CCs can be learned efficiently from the data and find that CCs outperform state-of-the-art density estimators for heterogeneous data domains on common benchmark data sets.},
  volume = {36},
  year = {2023},
- keywords = {probabilistic circuits, characteristic functions, probabilistic deep learning},
+ keywords = {probabilistic circuits, density estimation, probabilistic deep learning},
  venue = {36th Conference on Neural Information Processing Systems},
  type = {NeurIPS},
  presentation = {oral},
@@ -229,6 +229,7 @@
  year = {2026},
  venue = {40th Conference on Neural Information Processing Systems},
  type = {NeurIPS},
+ keywords = {probabilistic circuits, hardware-efficient inference, approximate computing}
 }
 
 @inproceedings{zhao2026sparsely,
@@ -238,6 +239,7 @@
  year = {2026},
  venue = {40th Conference on Neural Information Processing Systems},
  type = {NeurIPS},
+ keywords = {diffusion models, deep generative models, stochastic processes}
 }
 
 % ----
@@ -252,7 +254,7 @@
   pdf = {https://arxiv.org/abs/2310.00724},
   abstract = {Mixture models are traditionally represented and learned by adding several distributions as components. Allowing mixtures to subtract probability mass or density can drastically reduce the number of components needed to model complex distributions. However, learning such subtractive mixtures while ensuring they still encode a non-negative function is challenging. We investigate how to learn and perform inference on deep subtractive mixtures by squaring them. We do this in the framework of probabilistic circuits, which enable us to represent tensorized mixtures and generalize several other subtractive models. We theoretically prove that the class of squared circuits allowing subtractions can be exponentially more expressive than traditional additive mixtures; and, we empirically show this increased expressiveness on a series of real-world distribution estimation tasks.},
   code = {https://github.com/april-tools/squared-npcs},
-  keywords = {probabilistic circuits, subtractive mixtures, representation learning},
+  keywords = {probabilistic circuits, density estimation, probabilistic deep learning},
   venue = {12th International Conference on Learning Representations},
   type = {ICLR},
   presentation = {spotlight},
@@ -271,7 +273,7 @@
   pdf          = {https://arxiv.org/abs/2411.18425},
   abstract = {The rising interest in Bayesian deep learning (BDL) has led to a plethora of methods for estimating the posterior distribution. However, efficient computation of inferences, such as predictions, has been largely overlooked with Monte Carlo integration remaining the standard. In this work we examine streamlining prediction in BDL through a single forward pass without sampling. For this we use local linearisation on activation functions and local Gaussian approximations at linear layers. Thus allowing us to analytically compute an approximation to the posterior predictive distribution. We showcase our approach for both MLP and transformers, such as ViT and GPT-2, and assess its performance on regression and classification tasks.},
   code = {https://github.com/AaltoML/SUQ},
-  keywords = {Bayesian deep learning, approximate inference, uncertainty quantification},
+  keywords = {Bayesian deep learning, approximate inference, Bayesian learning},
   venue = {13th International Conference on Learning Representations},
   type = {ICLR},
   selected = {true}
@@ -284,7 +286,7 @@
   year         = {2026},
   pdf          = {https://arxiv.org/abs/2412.06014},
   abstract = {Vision-language models (VLMs), such as CLIP and SigLIP, have found remarkable success in classification, retrieval, and generative tasks. For this, VLMs deterministically map images and text descriptions to a joint latent space in which their similarity is assessed using the cosine similarity. However, a deterministic mapping of inputs fails to capture uncertainties over concepts arising from domain shifts when used in downstream tasks. In this work, we propose post-hoc uncertainty estimation in VLMs that does not require additional training. Our method leverages a Bayesian posterior approximation over the last layers in VLMs and analytically quantifies uncertainties over cosine similarities. We demonstrate its effectiveness for uncertainty quantification and support set selection in active learning. Compared to baselines, we obtain improved and well-calibrated predictive uncertainties, interpretable uncertainty estimates, and sample-efficient active learning. Our results show promise for safety-critical applications of large-scale models.},
-  keywords = {Bayesian deep learning, approximate inference, uncertainty quantification},
+  keywords = {Bayesian deep learning, vision-language models, approximate inference},
   venue = {14th International Conference on Learning Representations},
   type = {ICLR},
   selected = {true}
@@ -308,7 +310,7 @@
   pdf          = {https://arxiv.org/abs/2208.07591},
   doi          = {10.1007/978-3-031-19806-9\_31},
   abstract = {Source-free domain adaptation (SFDA) aims to adapt a classifier to an unlabelled target data set by only using a pre-trained source model. However, the absence of the source data and the domain shift makes the predictions on the target data unreliable. We propose quantifying the uncertainty in the source model predictions and utilizing it to guide the target adaptation. For this, we construct a probabilistic source model by incorporating priors on the network parameters inducing a distribution over the model predictions. Uncertainties are estimated by employing a Laplace approximation and incorporated to identify target data points that do not lie in the source manifold and to down-weight them when maximizing the mutual information on the target data. Unlike recent works, our probabilistic treatment is computationally lightweight, decouples source training and target adaptation, and requires no specialized source training or changes of the model architecture. We show the advantages of uncertainty-guided SFDA over traditional SFDA in the closed-set and open-set settings and provide empirical evidence that our approach is more robust to strong domain shifts even without tuning.},
-  keywords = {domain adaptation, Bayesian deep learning, uncertainty quantification},
+  keywords = {Bayesian deep learning, domain adaptation, approximate inference},
   venue = {17th European Conference on Computer Vision},
   type = {ECCV}
 }
@@ -327,7 +329,7 @@
   code = {https://github.com/AaltoML/Flatness},
   pdf = {https://arxiv.org/abs/2404.07696},
   abstract = {Deployment of deep neural networks in real-world settings typically requires adaptation to new tasks with few examples. Few-shot classification (FSC) provides a solution to this problem by leveraging pre-trained backbones for fast adaptation to new classes. However, approaches for multi-domain FSC typically result in complex pipelines aimed at information fusion and task-specific adaptation without consideration of the importance of backbone training. In this work, we introduce an effective strategy for backbone training and selection in multi-domain FSC by utilizing flatness-aware training and fine-tuning. Our work is theoretically grounded and empirically performs on par or better than state-of-the-art methods despite being simpler. Further, our results indicate that backbone training is crucial for good generalisation in FSC across different adaptation methods.},
-  keywords = {few-shot classification, flatness, deep neural networks},
+  keywords = {few-shot learning, generalisation, deep neural networks},
   venue = {IEEE/CVF Winter Conference on Applications of Computer Vision},
   type = {WACV},
   presentation={oral}
@@ -343,7 +345,7 @@
   code = {https://github.com/AaltoML/FlatFSL},
   pdf = {https://arxiv.org/abs/2302.06359},
   abstract = {Dynamic neural networks are a recent technique that promises a remedy for the increasing size of modern deep learning models by dynamically adapting their computational cost to the difficulty of the inputs. In this way, the model can adjust to a limited computational budget. However, the poor quality of uncertainty estimates in deep learning models makes it difficult to distinguish between hard and easy samples. To address this challenge, we present a computationally efficient approach for post-hoc uncertainty quantification in dynamic neural networks. We show that adequately quantifying and accounting for both aleatoric and epistemic uncertainty through a probabilistic treatment of the last layers improves the predictive performance and aids decision-making when determining the computational budget. In the experiments, we show improvements on CIFAR100, ImageNet, and Caltech-256 in terms of accuracy, capturing uncertainty, and calibration error.},
-  keywords = {Bayesian deep learning, uncertainty quantification, dynamic neural networks},
+  keywords = {Bayesian deep learning, dynamic neural networks, Bayesian learning},
   venue = {IEEE/CVF Winter Conference on Applications of Computer Vision},
   type = {WACV}
 }
@@ -382,7 +384,8 @@
   code={https://github.com/AaltoML/iterative-smoothing-bridge},
   abstract={The dynamic Schrödinger bridge problem provides an appealing setting for solving constrained time-series data generation tasks posed as optimal transport problems. It consists of learning non-linear diffusion processes using efficient iterative solvers. Recent works have demonstrated state-of-the-art results (eg. in modelling single-cell embryo RNA sequences or sampling from complex posteriors) but are limited to learning bridges with only initial and terminal constraints. Our work extends this paradigm by proposing the Iterative Smoothing Bridge (ISB). We integrate Bayesian filtering and optimal control into learning the diffusion process, enabling the generation of constrained stochastic processes governed by sparse observations at intermediate stages and terminal constraints. We assess the effectiveness of our method on synthetic and real-world data generation tasks and we show that the ISB generalises well to high-dimensional data, is computationally efficient, and provides accurate estimates of the marginals at intermediate and terminal times.},
   venue={Transactions in Machine Learning Research},
-  type={TMLR}
+  type={TMLR},
+  keywords={diffusion models, optimal transport, stochastic processes}
 }
 
 @article{fjelde2025turing,
@@ -396,5 +399,6 @@
   abstract = {Probabilistic programming languages (PPLs) are becoming increasingly important in many scientific disciplines, such as economics, epidemiology, and biology, to extract meaning from sources of data while accounting for one's uncertainty. The key idea of probabilistic programming is to decouple inference and model specification, thus allowing the practitioner to approach their task at hand using Bayesian inference, without requiring extensive knowledge in programming or computational statistics. At the same time, the complexity of problem settings in which PPLs are employed is steadily increasing, both in terms of project size and model complexity, calling for more flexible and efficient systems.In this work, we describe Turing.jl, a general-purpose PPL, which is designed to be flexible, efficient, and easy to use. Turing.jl is built on top of the Julia programming language, which is known for its high performance and ease-of-use. We describe the design of Turing.jl, contextualizing it within different types of users and use cases, its key features, and how it can be used to solve a wide range of problems. We also provide a brief overview of the ecosystem around Turing.jl, including the different libraries and tools that can be used in conjunction with it. Finally, we provide a few examples of how Turing.jl can be used in practice.},
   journal = {ACM Transactions on Probabilistic Machine Learning},
   venue = {ACM Transactions on Probabilistic Machine Learning},
-  type = {TOPML}
+  type = {TOPML},
+  keywords = {probabilistic programming, Bayesian inference, approximate inference}
 }

@@ -494,6 +494,93 @@ p.lead.biography-lead {
     color: var(--gray-700);
 }
 
+/* Research interests as bars: the largest theme is 100%, the rest relative to it */
+.research-interests-bars .progress {
+    height: 0.5rem;
+    background-color: var(--gray-200);
+}
+
+.research-interests-bars .progress-bar {
+    background-color: var(--accent);
+}
+
+.research-interest-score {
+    color: var(--gray-600);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Hover / focus box listing the latest papers for a research interest */
+.research-interest {
+    position: relative;
+    border-radius: 0.25rem;
+    outline-offset: 4px;
+}
+
+.research-interest-papers {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    margin-top: 0.4rem;
+    padding: 0.75rem 1rem;
+    background-color: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* invisible bridge so the box stays open while the cursor moves onto it */
+.research-interest-papers::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.5rem;
+    height: 0.5rem;
+}
+
+.research-interest:hover .research-interest-papers,
+.research-interest:focus-within .research-interest-papers {
+    display: block;
+}
+
+.research-interest-papers-head {
+    color: var(--gray-500);
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.research-interest-papers li + li {
+    margin-top: 0.4rem;
+}
+
+.research-interest-papers a {
+    color: var(--gray-800);
+    text-decoration: none;
+}
+
+.research-interest-papers a:hover,
+.research-interest-papers a:focus {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.research-interest-papers .bi-star-fill {
+    color: var(--accent);
+    font-size: 0.75rem;
+    margin-right: 0.15rem;
+}
+
+.research-interest-venue {
+    display: block;
+    color: var(--gray-500);
+    font-size: 0.8rem;
+}
+
 /* News section */
 
 .news-title {
