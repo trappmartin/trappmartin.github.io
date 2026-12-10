@@ -79,6 +79,14 @@ seo:
 # Additional SEO optimization
 timezone: Europe/Stockholm
 
+# Homepage "Research Interests" bars: the most frequent keywords in the
+# bibliography (see _plugins/research_interests.rb)
+research_interests:
+  bibliography: _bibliography/publications.bib
+  count: 5            # number of bars
+  last_years: 5      # only count papers from the last N years, this year included (remove to count all)
+  exclude: []         # keywords to leave out, e.g. ["datasets"]
+
 # Jekyll Scholar configuration
 scholar:
   style: apa
