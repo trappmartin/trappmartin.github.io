@@ -1,5 +1,10 @@
 [
     {
+      "date": "2026-12-10",
+      "title": "DF Pairs",
+      "content": "Thanks to DigitalFutures, with [JJ Zhu](https://jj-zhu.github.io) we will be investigating gradient-flow variational inference over families of probabilistic circuits."
+    },
+    {
       "date": "2026-09-24",
       "title": "NeurIPS 2026!",
       "content": "Together with collegues we got two papers accepted at NeurIPS!"
