@@ -64,11 +64,33 @@ title: Home
                             <h3 class="research-interests-subsection h5 mb-2 mt-4">
                                 Research Interests
                             </h3>
-                            <ul class="research-interests-list mb-0">
+                            <div class="research-interests-list research-interests-bars mb-0">
                                 {% for interest in site.data.research_interests %}
-                                <li class="{% if forloop.last %}mb-0{% else %}mb-2{% endif %}"><strong class="research-interest-topic">{{ interest.title }}:</strong> {{ interest.description }}</li>
+                                <div class="research-interest {% if forloop.last %}mb-0{% else %}mb-2{% endif %}" tabindex="0">
+                                    <div class="d-flex justify-content-between align-items-end gap-3">
+                                        <span>{{ interest.title }}</span>
+                                        <span class="research-interest-score">{{ interest.score }}%</span>
+                                    </div>
+                                    <div class="progress mt-1" role="progressbar" aria-label="{{ interest.title }}" aria-valuenow="{{ interest.score }}" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar" style="width: {{ interest.score }}%;"></div>
+                                    </div>
+                                    {% if interest.recent.size > 0 %}
+                                    <div class="research-interest-papers">
+                                        <div class="research-interest-papers-head">{{ interest.papers }} {% if interest.papers == 1 %}paper{% else %}papers{% endif %} on {{ interest.title | downcase }}</div>
+                                        <ul class="list-unstyled mb-0">
+                                            {% for paper in interest.recent %}
+                                            <li>
+                                                {% if paper.selected %}<i class="bi bi-star-fill" title="Selected publication" aria-label="Selected publication"></i>{% endif %}
+                                                {% if paper.url %}<a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
+                                                <span class="research-interest-venue">{{ paper.venue }} {{ paper.year }}</span>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                </div>
                                 {% endfor %}
-                            </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
