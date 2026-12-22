@@ -292,6 +292,17 @@
   selected = {true}
 }
 
+@inproceedings{steger2027stochasticity,
+  author       = {Steger, Sophie and Li, Rui and Ennadir, Sofiane and Sims, Anya and Solin, Arno and Pernkopf, Franz and Trapp, Martin},
+  title        = {Stochasticity in Tokenization Improves Robustness to Non-Canonical Tokenizations},
+  booktitle    = {The 15th International Conference on Learning Representations (ICLR)},
+  year         = {2027},
+  pdf          = {https://arxiv.org/abs/2604.16037},
+  abstract = {The widespread adoption of large language models (LLMs) has increased concerns about their robustness. Vulnerabilities to perturbations of the input tokenization indicate that models trained with a deterministic canonical tokenization can be brittle to adversarial \rebuttal{tokenizations.}\fixT Recent studies suggest that stochastic tokenization can deliver internal representations that are less sensitive to perturbations. In this paper, we analyse how stochastic tokenizations affect robustness to adversarially chosen and randomly sampled non-canonical tokenizations. We systematically study this over a range of learning regimes (pre-training, supervised fine-tuning, and in-context learning), datasets, and model architectures. We show that pre-training and fine-tuning with uniformly sampled stochastic tokenizations improve robustness to \rebuttal{perturbations of the tokenization}. Evaluating on uniformly sampled non-canonical tokenizations reduces the accuracy of a canonically trained Llama-1b model by 29.8 %. We find that training with stochastic tokenization preserves accuracy without increasing inference cost.},
+  keywords = {large-language models, tokenization, robustness},
+  venue = {15th International Conference on Learning Representations},
+  type = {ICLR}
+}
 
 
 % ----
