@@ -1,5 +1,10 @@
 [
     {
+      "date": "2026-12-22",
+      "title": "ICLR 2027!",
+      "content": "Our paper discussing how stochasticity in tokenization improves robustness in LLMs has been accepted at ICLR!"
+    },
+    {
       "date": "2026-12-10",
       "title": "DF Pairs",
       "content": "Thanks to DigitalFutures, with [JJ Zhu](https://jj-zhu.github.io) we will be investigating gradient-flow variational inference over families of probabilistic circuits."
